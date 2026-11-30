@@ -30,6 +30,12 @@ export const metadata: Metadata = {
     "Color Grading",
     "Ranchi Film Agency",
   ],
+  icons: {
+    icon: [{ url: "/assets/Favicon.png", type: "image/png" }],
+    shortcut: [{ url: "/assets/Favicon.png", type: "image/png" }],
+    apple: [{ url: "/assets/Favicon.png", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
