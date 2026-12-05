@@ -195,5 +195,5 @@ export const STUDIO_CONTACT = {
   location: "Ranchi, Jharkhand, India",
   instagram: "@maxfoxstudio",
   instagramUrl: "https://instagram.com/maxfoxstudio",
-  portfolioUrl: "https://your-portfolio-link.com",
+  portfolioUrl: "/portfolio",
 };

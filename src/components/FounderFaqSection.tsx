@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus, MapPin, Calendar } from "lucide-react";
 import { FAQS, STUDIO_CONTACT } from "@/data/studioData";
@@ -76,19 +77,33 @@ export function FounderFaqSection() {
               creative studio helping brands speak with cinematic conviction.
             </p>
 
-            <a
-              href={STUDIO_CONTACT.portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-              style={{
-                backgroundColor: "var(--accent)",
-                boxShadow: "0 12px 30px -8px rgba(212, 72, 22, 0.55)",
-              }}
-            >
-              <span>View Personal Portfolio &amp; Short Films</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            {STUDIO_CONTACT.portfolioUrl.startsWith("/") ? (
+              <Link
+                href={STUDIO_CONTACT.portfolioUrl}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                style={{
+                  backgroundColor: "var(--accent)",
+                  boxShadow: "0 12px 30px -8px rgba(212, 72, 22, 0.55)",
+                }}
+              >
+                <span>View Personal Portfolio &amp; Short Films</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            ) : (
+              <a
+                href={STUDIO_CONTACT.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                style={{
+                  backgroundColor: "var(--accent)",
+                  boxShadow: "0 12px 30px -8px rgba(212, 72, 22, 0.55)",
+                }}
+              >
+                <span>View Personal Portfolio &amp; Short Films</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </motion.div>
 
