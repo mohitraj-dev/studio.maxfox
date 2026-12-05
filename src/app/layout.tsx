@@ -19,6 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.maxfoxstudio.com"),
   title: "MAXFOX STUDIO — Creative Film & Media Agency",
   description:
     "Visual experiences that audiences remember. Brand films, commercials, high-retention social cuts, color grading, sound design, and visual identity from Ranchi, India.",

@@ -29,6 +29,7 @@ export const NAV_LINKS = [
   { label: "Film Pipeline", href: "pipeline" },
   { label: "Founder Story", href: "founder" },
   { label: "FAQ", href: "faq" },
+  { label: "Portfolio", href: "/portfolio" },
 ];
 
 export const CAPABILITIES = [
