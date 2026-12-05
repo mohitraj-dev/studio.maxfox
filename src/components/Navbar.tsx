@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Moon, Sun, Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/studioData";
@@ -70,23 +71,40 @@ export function Navbar({ onStartProject }: NavbarProps) {
 
           {/* Center: Minimal Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.href}
-                type="button"
-                onClick={() => handleNavClick(link.href)}
-                className="text-xs font-medium tracking-wide transition-colors duration-200 hover:opacity-100 cursor-pointer"
-                style={{ color: "var(--text-secondary)" }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--text-primary)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--text-secondary)";
-                }}
-              >
-                {link.label}
-              </button>
-            ))}
+            {NAV_LINKS.map((link) =>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-xs font-medium tracking-wide transition-colors duration-200 hover:opacity-100"
+                  style={{ color: "var(--text-secondary)" }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = "var(--text-primary)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = "var(--text-secondary)";
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <button
+                  key={link.href}
+                  type="button"
+                  onClick={() => handleNavClick(link.href)}
+                  className="text-xs font-medium tracking-wide transition-colors duration-200 hover:opacity-100 cursor-pointer"
+                  style={{ color: "var(--text-secondary)" }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = "var(--text-primary)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = "var(--text-secondary)";
+                  }}
+                >
+                  {link.label}
+                </button>
+              )
+            )}
           </nav>
 
           {/* Right: Theme Pill Toggle + CTA */}
@@ -183,17 +201,29 @@ export function Navbar({ onStartProject }: NavbarProps) {
             }}
           >
             <div className="flex flex-col gap-3">
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link.href}
-                  type="button"
-                  onClick={() => handleNavClick(link.href)}
-                  className="text-left text-sm font-medium py-1.5 transition-colors cursor-pointer"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {link.label}
-                </button>
-              ))}
+              {NAV_LINKS.map((link) =>
+                link.href.startsWith("/") ? (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="text-left text-sm font-medium py-1.5 transition-colors"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <button
+                    key={link.href}
+                    type="button"
+                    onClick={() => handleNavClick(link.href)}
+                    className="text-left text-sm font-medium py-1.5 transition-colors cursor-pointer"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {link.label}
+                  </button>
+                )
+              )}
               <button
                 type="button"
                 onClick={() => {

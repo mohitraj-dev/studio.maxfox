@@ -11,8 +11,12 @@ build/
 
 # Environment variables
 .env
+.env*.local
 .env.local
 .env.production
+
+# Local reference folder (untracked)
+portfolio-reference/
 
 # Vercel
 .vercel/

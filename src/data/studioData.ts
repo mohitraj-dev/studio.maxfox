@@ -29,6 +29,7 @@ export const NAV_LINKS = [
   { label: "Film Pipeline", href: "pipeline" },
   { label: "Founder Story", href: "founder" },
   { label: "FAQ", href: "faq" },
+  { label: "Portfolio", href: "/portfolio" },
 ];
 
 export const CAPABILITIES = [
@@ -194,5 +195,5 @@ export const STUDIO_CONTACT = {
   location: "Ranchi, Jharkhand, India",
   instagram: "@maxfoxstudio",
   instagramUrl: "https://instagram.com/maxfoxstudio",
-  portfolioUrl: "https://your-portfolio-link.com",
+  portfolioUrl: "/portfolio",
 };

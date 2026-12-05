@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CAPABILITIES, NAV_LINKS, STUDIO_CONTACT } from "@/data/studioData";
 import { useTheme } from "@/components/ThemeProvider";
@@ -71,14 +72,24 @@ export function Footer({ onStartProject }: FooterProps) {
             <ul className="space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-sm transition-colors hover:underline underline-offset-4 cursor-pointer"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {link.label}
-                  </button>
+                  {link.href.startsWith("/") ? (
+                    <Link
+                      href={link.href}
+                      className="text-sm transition-colors hover:underline underline-offset-4"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-sm transition-colors hover:underline underline-offset-4 cursor-pointer"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {link.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
