@@ -8,12 +8,18 @@ export default function manifest(): MetadataRoute.Manifest {
       "Visual experiences that audiences remember. Creative film & media agency.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050505",
-    theme_color: "#050505",
+    background_color: "#09090b",
+    theme_color: "#09090b",
     icons: [
       {
-        src: "/assets/Favicon.png",
-        sizes: "5000x5000",
+        src: "/icons/favicon-144x144.png",
+        sizes: "144x144",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/favicon-192x192.png",
+        sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },

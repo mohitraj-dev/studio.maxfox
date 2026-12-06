@@ -8,11 +8,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/favicon.png",
-        destination: "/assets/Favicon.png",
+        destination: "/icons/favicon-144x144.png",
       },
       {
         source: "/favicon.ico",
-        destination: "/assets/Favicon.png",
+        destination: "/icons/favicon-48x48.png",
       },
     ];
   },

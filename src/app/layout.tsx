@@ -32,9 +32,20 @@ export const metadata: Metadata = {
     "Ranchi Film Agency",
   ],
   icons: {
-    icon: [{ url: "/assets/Favicon.png", type: "image/png" }],
-    shortcut: [{ url: "/assets/Favicon.png", type: "image/png" }],
-    apple: [{ url: "/assets/Favicon.png", type: "image/png" }],
+    icon: [
+      { url: "/icons/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icons/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icons/favicon-144x144.png", type: "image/png", sizes: "144x144" },
+      { url: "/icons/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: [{ url: "/icons/favicon-144x144.png", type: "image/png" }],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
   },
   manifest: "/manifest.webmanifest",
 };
